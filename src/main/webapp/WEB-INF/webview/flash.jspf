@@ -1,0 +1,19 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+
+<c:set var="flashMessageText" value="${fn:trim(sessionScope.flashMessage)}" />
+<c:set var="errorText" value="${fn:trim(requestScope.error)}" />
+
+<c:if test="${fn:length(flashMessageText) gt 0}">
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <span class="alert-message"><c:out value="${flashMessageText}" /></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Dong"></button>
+    </div>
+</c:if>
+<c:remove var="flashMessage" scope="session" />
+
+<c:if test="${fn:length(errorText) gt 0}">
+    <div class="alert alert-danger" role="alert">
+        <span class="alert-message"><c:out value="${errorText}" /></span>
+    </div>
+</c:if>

@@ -1,0 +1,17 @@
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.querySelectorAll('.alert').forEach(function (alertElement) {
+        var closeButton = alertElement.querySelector('.btn-close');
+        var messageText = alertElement.textContent.trim();
+
+        if (closeButton) {
+            messageText = messageText.replace(closeButton.textContent.trim(), '').trim();
+        }
+
+        if (!messageText) {
+            alertElement.remove();
+        }
+    });
+</script>
+</body>
+</html>

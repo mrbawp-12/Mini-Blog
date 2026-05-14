@@ -1,0 +1,38 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-semibold" href="${pageContext.request.contextPath}/home">MiniBlog</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="${pageContext.request.contextPath}/home">Trang chu</a>
+                </li>
+                <%-- Chỉ admin mới thấy đường dẫn vào quản trị bài viết --%>
+                <c:if test="${not empty sessionScope.currentUser and sessionScope.currentUser.admin}">
+                    <li class="nav-item">
+                        <a class="nav-link" href="${pageContext.request.contextPath}/admin/posts">Quan tri bai viet</a>
+                    </li>
+                </c:if>
+            </ul>
+
+            <div class="d-flex align-items-center gap-2">
+                <c:choose>
+                    <%-- hiện tên người dùng và nút đăng xuất --%>
+                    <c:when test="${not empty sessionScope.currentUser}">
+                        <span class="text-white-50 small"><c:out value="${sessionScope.currentUser.fullName}" /></span>
+                        <form action="${pageContext.request.contextPath}/logout" method="post" class="m-0">
+                            <input type="hidden" name="_csrf" value="${sessionScope._csrf}">
+                            <button class="btn btn-outline-light btn-sm" type="submit">Dang xuat</button>
+                        </form>
+                    </c:when>
+                    <%-- hiện link đến trang login nếu chưa đăng nhập --%>
+                    <c:otherwise>
+                        <a class="btn btn-outline-light btn-sm" href="${pageContext.request.contextPath}/login">Dang nhap</a>
+                    </c:otherwise>
+                </c:choose>
+            </div>
+        </div>
+    </div>
+</nav>
